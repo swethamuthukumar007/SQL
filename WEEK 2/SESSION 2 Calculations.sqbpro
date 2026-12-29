@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="D:/YEAR 2/BUSINESS DATABASE MANAGEMENT USING SQL/WEEK 1/Db Creation.db" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser pragmas query" current="3"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="1778"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><table title="Appointment" custom_title="0" dock_id="1" table="4,11:mainAppointment"/><dock_state state="000000ff00000000fd0000000100000002000004010000020bfc0100000001fb000000160064006f0063006b00420072006f00770073006500310100000000000004010000015c00ffffff000004010000000000000004000000040000000800000008fc00000000"/><default_encoding codec=""/><browse_table_settings><table schema="main" name="Appointment" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="97"/><column index="2" value="112"/><column index="3" value="68"/><column index="4" value="65"/><column index="5" value="93"/><column index="6" value="89"/><column index="7" value="78"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table></browse_table_settings></tab_browse><tab_sql><sql name="SQL 1*">SELECT * FROM Patient;
+SELECT Name,City FROM Patient;
+SELECT * FROM Doctor;
+SELECT Doctor_name,Specialisation FROM Doctor;
+SELECT * FROM Appointment;
+
+SELECT * FROM Patient WHERE City = 'Tuticorin';
+SELECT * FROM Doctor WHERE Consultation_fees &gt; 700;
+
+SELECT * FROM Patient WHERE City = 'Tuticorin' AND Age &gt; 25;
+SELECT * FROM Patient WHERE City = 'Tuticorin' OR City = 'Karur';
+
+SELECT Name,Age FROM Patient ORDER BY Age ASC;
+SELECT Doctor_name,Consultation_fees FROM Doctor ORDER BY Consultation_fees DESC;
+
+SELECT * FROM Patient WHERE Name LIKE 'A%';
+SELECT * FROM Patient WHERE Name LIKE '%A';
+
+SELECT count (*) AS Total_patients FROM Patient;
+SELECT count (*) AS Total_appointments FROM Appointment;
+
+SELECT * FROM Doctor;
+SELECT MIN(Consultation_fees) AS lowest_fee,MAX(Consultation_fees) AS highest_fee FROM Doctor;
+SELECT MIN(Age) AS Youngest,MAX(Age) AS Oldest FROM Patient;
+
+SELECT SUM(age) AS Total_age FROM Patient;
+SELECT SUM(Consultation_fees) AS Total_fees FROM Doctor;
+
+SELECT AVG(age) AS Total_age FROM Patient;
+SELECT AVG(Consultation_fees) AS Total_fees FROM Doctor;
+
+SELECT City,count (*) AS Patients FROM Patient GROUP BY City HAVING COUNT (*)&gt;1;
+SELECT City,count (*) AS Patients FROM Patient GROUP BY City HAVING COUNT (*)&lt;1;
+SELECT City,count (*) AS Patients FROM Patient GROUP BY City HAVING COUNT (*)&lt;=1;
+SELECT City,count (*) AS Patients FROM Patient GROUP BY City HAVING COUNT (*)&gt;=1;
+SELECT Doctor_id, COUNT(*) AS Completed FROM Appointment WHERE Status = 'Completed' GROUP BY Doctor_id HAVING COUNT(*) &gt;= 2;
+
+SELECT Doctor_id, SUM(fees_payment) AS Total_fee FROM Appointment GROUP BY Doctor_id HAVING SUM(fees_payment) &gt;= 1000;
+
+SELECT Name,Age, CASE WHEN Age&lt;18 THEN 'Child' WHEN Age&lt;30 THEN 'Adult' ELSE 'Senior' END AS Age_group FROM Patient;
+SELECT CASE WHEN Age&lt;18 THEN 'Child' WHEN Age&lt;30 THEN 'Adult' ELSE 'Senior' END AS Age_group,COUNT(*) AS Patient FROM Patient;
+SELECT Doctor_name, Consultation_fees, CASE WHEN Consultation_fees &lt;= 300 THEN 'Low' WHEN Consultation_fees &lt;= 500 THEN 'Medium' ELSE 'Premium' END AS Fees_category FROM Doctor;
+
+SELECT Doctor_name, Consultation_fees, Consultation_fees * 0.9 AS Fees_after_discount FROM Doctor;
+SELECT ROUND(COUNT(CASE WHEN status = 'Cancelled' THEN 1 END) * 100.0 / COUNT(*), 1) AS Cancellation_percent FROM Appointment;
+SELECT SUM(CASE WHEN status = 'Completed' THEN 1 ELSE 0 END) AS Completed, SUM(CASE WHEN status = 'Cancelled' THEN 1 ELSE 0 END) AS Cancelled FROM Appointment;</sql><current_tab id="0"/></tab_sql></sqlb_project>
