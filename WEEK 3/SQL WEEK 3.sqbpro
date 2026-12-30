@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="C:/Users/MUTHUKUMAR/Downloads/SQLiteDatabaseBrowserPortable/App/SQLiteDatabaseBrowser64/SQL WEEK 3.db" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser pragmas query" current="3"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="1487"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><table title="category" custom_title="0" dock_id="1" table="4,8:maincategory"/><dock_state state="000000ff00000000fd00000001000000020000000000000000fc0100000001fb000000160064006f0063006b00420072006f00770073006500310100000000ffffffff0000011300ffffff000000000000000000000004000000040000000800000008fc00000000"/><default_encoding codec=""/><browse_table_settings/></tab_browse><tab_sql><sql name="SQL 1*">CREATE TABLE category(category_id INTEGER PRIMARY KEY, category_name TEXT NOT NULL);
+CREATE TABLE Supplier (supplier_id INTEGER PRIMARY KEY, supplier_name TEXT NOT NULL, phone TEXT, city TEXT);
+CREATE TABLE Product (product_id INTEGER PRIMARY KEY, product_name TEXT NOT NULL,
+  category_id INTEGER REFERENCES Category, supplier_id INTEGER REFERENCES Supplier,
+  price REAL CHECK(price&gt;0), stock_qty INTEGER CHECK(stock_qty&gt;=0));
+  CREATE TABLE Customer (customer_id INTEGER PRIMARY KEY, customer_name TEXT NOT NULL, phone TEXT, area TEXT);
+  CREATE TABLE Employee (employee_id INTEGER PRIMARY KEY, employee_name TEXT NOT NULL, role TEXT);
+  CREATE TABLE Bill (bill_id INTEGER PRIMARY KEY, bill_date TEXT,
+  customer_id INTEGER REFERENCES Customer, employee_id INTEGER REFERENCES Employee, payment_mode TEXT);
+  CREATE TABLE Bill_Item (bill_id INTEGER REFERENCES Bill, product_id INTEGER REFERENCES Product,
+  quantity INTEGER CHECK(quantity&gt;0), unit_price REAL CHECK(unit_price&gt;0), PRIMARY KEY(bill_id,product_id));
+  
+INSERT INTO Category VALUES (1,'Grocery'),(2,'Dairy'),(3,'Household');
+INSERT INTO Supplier VALUES (1,'Supplier A','9000000001','Coimbatore'),(2,'Supplier B','9000000002','Erode'),(3,'Supplier C','9000000003','Salem');
+INSERT INTO Product VALUES (1,'Rice 5kg',1,1,350,40),(2,'Milk 1L',2,2,60,25),(3,'Detergent 1kg',3,3,120,15);
+INSERT INTO Customer VALUES (1,'Customer A','9100000001','RS Puram'),(2,'Customer B','9100000002','Gandhipuram'),(3,'Customer C','9100000003','Peelamedu');
+INSERT INTO Employee VALUES (1,'Employee A','Cashier'),(2,'Employee B','Manager');
+INSERT INTO Bill VALUES (1,'2026-12-28',1,1,'Cash'),(2,'2026-12-29',2,1,'UPI'),(3,'2026-12-30',3,1,'Card');
+INSERT INTO Bill_Item VALUES (1,1,1,350),(1,2,2,60),(2,3,1,120),(3,2,3,60);     
+
+
+</sql><current_tab id="0"/></tab_sql></sqlb_project>
